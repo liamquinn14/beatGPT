@@ -3,11 +3,17 @@ import { anthropicProvider } from "./providers/anthropic.js";
 import { openaiProvider } from "./providers/openai.js";
 import { geminiProvider } from "./providers/gemini.js";
 import { deepseekProvider } from "./providers/deepseek.js";
+import { openRouterProviders } from "./providers/openrouter.js";
 
-const allProviders: AiProvider[] = [anthropicProvider, openaiProvider, geminiProvider, deepseekProvider];
+// Built fresh (not module-top-level) so it always reflects the current
+// process.env, including the OpenRouter model list which can name several
+// "providers" from a single API key.
+function allProviders(): AiProvider[] {
+  return [anthropicProvider, openaiProvider, geminiProvider, deepseekProvider, ...openRouterProviders()];
+}
 
 export function configuredProviders(): AiProvider[] {
-  return allProviders.filter((p) => p.isConfigured());
+  return allProviders().filter((p) => p.isConfigured());
 }
 
 /** Deterministic pseudo-consensus used only when no AI provider is configured,
