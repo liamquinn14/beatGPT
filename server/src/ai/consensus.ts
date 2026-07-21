@@ -2,8 +2,9 @@ import type { AiProvider, ConsensusAnswer, ConsensusResult, ModelRanking } from 
 import { anthropicProvider } from "./providers/anthropic.js";
 import { openaiProvider } from "./providers/openai.js";
 import { geminiProvider } from "./providers/gemini.js";
+import { deepseekProvider } from "./providers/deepseek.js";
 
-const allProviders: AiProvider[] = [anthropicProvider, openaiProvider, geminiProvider];
+const allProviders: AiProvider[] = [anthropicProvider, openaiProvider, geminiProvider, deepseekProvider];
 
 export function configuredProviders(): AiProvider[] {
   return allProviders.filter((p) => p.isConfigured());
